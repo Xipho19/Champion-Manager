@@ -159,13 +159,6 @@
     return sessionId;
   }
 
-  function getForwardSource(source) {
-    var gameId = getPublishedGameId();
-    if (!gameId) return "";
-    var pre = source || "None";
-    return gameId + ":" + getSessionId() + ":" + pre;
-  }
-
   function isAvailable() {
     var b = bridge();
     return !!(b && typeof b.isAvailable === "function" && b.isAvailable());
@@ -174,41 +167,6 @@
   function isPending() {
     var b = bridge();
     return !!(b && typeof b.isPending === "function" && b.isPending());
-  }
-
-  function showRewardedVideo(options) {
-    options = options || {};
-    if (!hasPublishedGameId()) {
-      return Promise.resolve({
-        ok: false,
-        code: "GAME_ID_REQUIRED",
-        message: "游戏尚未发布，无法播放激励视频",
-      });
-    }
-    var b = bridge();
-    if (!b || typeof b.showRewardedVideo !== "function") {
-      return Promise.resolve({
-        ok: false,
-        code: "UNAVAILABLE",
-        message: "激励视频暂不可用",
-      });
-    }
-    if (isMockEnabled() && !isAvailable()) {
-      console.info("[LampsPlatform] showRewardedVideo mock ok");
-      return Promise.resolve({ ok: true });
-    }
-    var forward =
-      options.forward_source ||
-      options.forwardSource ||
-      getForwardSource(options.source);
-    if (!forward) {
-      return Promise.resolve({
-        ok: false,
-        code: "GAME_ID_REQUIRED",
-        message: "游戏尚未发布，无法播放激励视频",
-      });
-    }
-    return b.showRewardedVideo({ forward_source: forward });
   }
 
   function mergeTrackPayload(data) {
@@ -392,12 +350,10 @@
     getPublishedGameId: getPublishedGameId,
     hasPublishedGameId: hasPublishedGameId,
     getSessionId: getSessionId,
-    getForwardSource: getForwardSource,
     getLaunchParams: getLaunchParams,
     getBaseTrackParams: getBaseTrackParams,
     isAvailable: isAvailable,
     isPending: isPending,
-    showRewardedVideo: showRewardedVideo,
     reportGameResult: reportGameResult,
     track: track,
     trackAbility: trackAbility,

@@ -5583,14 +5583,22 @@ function installAdControlV72(scope, version) {
         }
       }
       return {
-        async watch() {
-          const show = (window.LampsGame && typeof window.LampsGame.showRewardedVideo === "function")
-            ? () => window.LampsGame.showRewardedVideo({ source: "reward" })
-            : () => window.LampsPlatform.showRewardedVideo({ source: "reward" });
-          const result = await withTaskDeadline(show);
+        async watch(source) {
+          if (!window.LampsGame || typeof window.LampsGame.showRewardedVideo !== "function") {
+            return { code: "UNAVAILABLE", message: "激励视频暂不可用", data: { rewarded: false }, reason: "UNAVAILABLE" };
+          }
+          const result = await withTaskDeadline(() => window.LampsGame.showRewardedVideo(source ? { source } : {}));
           const rewarded = result && result.ok === true;
-          return { code: rewarded ? 200 : 400, message: result && result.message || (rewarded ? "广告已完成" : "广告未确认完成"),
-            data: { rewarded }, reason: result?.code || "", stateSyncError: result && result.stateSyncError || "" };
+          if (!rewarded && String(result && result.code) === "2005") {
+            window.__CM_AD_BUSY_UNTIL__ = Date.now() + 10000;
+          }
+          return {
+            code: rewarded ? 200 : (result && result.code != null ? result.code : "REWARD_FLOW_FAILED"),
+            message: result && result.message || (rewarded ? "广告已完成" : "观看视频失败，请重试"),
+            data: { rewarded },
+            reason: result && result.code || "",
+            stateSyncError: result && result.stateSyncError || ""
+          };
         },
         getTaskState: () => withTaskDeadline(() => deps.sdk().getTaskState({ activityId: deps.activityId }))
       };
@@ -5625,15 +5633,12 @@ function installAdControlV72(scope, version) {
         if (result?.ok !== true) throw new Error("领奖记录未保存成功，请重试当前这笔领取。");
       },
       async ready() {
-        if (CONFIG.mode === "mock") return true;
-        const loaded = await loadVaSdk();
-        if (!loaded || !window.VaFuSDK.isInApp) throw new Error("请在应用内观看广告。");
-        const adReady = (window.LampsGame && typeof window.LampsGame.showRewardedVideo === "function")
-          || (window.LampsPlatform && typeof window.LampsPlatform.showRewardedVideo === "function");
-        if (!adReady || typeof window.VaFuSDK?.getTaskState !== "function") throw new Error("当前页面的广告能力尚未就绪，请重新进入活动后重试。");
+        if (!window.LampsGame || typeof window.LampsGame.showRewardedVideo !== "function") {
+          throw new Error("当前页面的广告能力尚未就绪，请重新进入活动后重试。");
+        }
         return true;
       },
-      watch: record => managerAdsV72.watch(record.telemetry, () => legacyAdAdapterV60.watch()),
+      watch: record => managerAdsV72.watch(record.telemetry, () => legacyAdAdapterV60.watch(record.kind === "coins" ? "coins_reward" : "pack_reward")),
       refreshTaskState() {
         if (CONFIG.mode === "mock") return;
         const owner = adRewardOwnerV58();
@@ -5651,12 +5656,13 @@ function installAdControlV72(scope, version) {
       return managerAdsV72.click(entry,kind,{ action });
     }
     async function startAdRewardV58(kind, context) {
+      if (Number(window.__CM_AD_BUSY_UNTIL__) > Date.now()) { showToast("激励视频进行中，请稍后重试"); return null; }
       if (managerAdsV72.recoverable()) { managerAdsV72.recover(context?.entry); return null; }
       if (appState.rewardAdBusy || managerAdsV72.pending()) { managerAdsV72.emit(context,"blocked",{reason:"IN_PROGRESS"}); return null; }
       if (!await ensureHupuLogin()) { managerAdsV72.emit(context,"blocked",{reason:"LOGIN_REQUIRED"}); return null; }
       return adRewardFlowV58.start(kind, context);
     }
-    window.ChampionManagerAdWatchV72 = context => managerAdsV72.watch(context, () => legacyAdAdapterV60.watch());
+    window.ChampionManagerAdWatchV72 = context => managerAdsV72.watch(context, () => legacyAdAdapterV60.watch("reward"));
     document.addEventListener("cm-ad-status-v72", () => renderAdRewardV58());
     /* END_AD_REWARD_V58 */
 
