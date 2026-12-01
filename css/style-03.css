@@ -1,0 +1,9 @@
+
+    /* Unowned catalogue entries use a readable text face without downloading art. */
+    #collectionGrid .locked-card { opacity: 1; filter: none; cursor: default; }
+    #collectionGrid .locked-card::after { content: none; }
+    #collectionGrid .locked-card .card-art-fallback { opacity: .2; }
+    #collectionGrid .collection-art-status { position: absolute; z-index: 4; top: 40%; left: 8%; right: 8%; padding: 5px 2px; border: 1px solid rgba(221,235,224,.24); border-radius: 3px; background: rgba(7,17,14,.84); color: #e7eee8; font: 9px/1.5 var(--body); text-align: center; }
+    #collectionGrid .collection-art-status small { display: block; font-size: 8px; color: #b9cebf; }
+    #collectionGrid .player-card:focus-visible { outline: 2px solid #177d6f; outline-offset: 3px; }
+  

@@ -1,0 +1,21 @@
+{
+  "slug": "hupu-1787199598537",
+  "splitAt": "2026-09-23T03:58:27.344Z",
+  "styles": 15,
+  "scripts": 4,
+  "externalScripts": 0,
+  "dataUriExtracted": 1,
+  "dataUriUnique": 1,
+  "assets": {
+    "unique": 971,
+    "ok": 971,
+    "fail": 0,
+    "skippedExisting": 0,
+    "hupuUnique": 970,
+    "genericUnique": 1
+  },
+  "extScripts": {
+    "ok": 0,
+    "fail": 0
+  }
+}

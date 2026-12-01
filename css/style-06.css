@@ -1,0 +1,21 @@
+
+    .voucher-entry { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line); }
+    .voucher-entry[hidden] { display:none; }
+    .voucher-entry strong { display:block;font-size:13px; }
+    .voucher-entry small { display:block;margin-top:5px;font-size:10px;color:var(--muted);line-height:1.5; }
+    .voucher-entry button { flex-shrink:0;min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:#b8ff28;color:#102a22;font-weight:800; }
+    .voucher-sheet { max-width:520px;max-height:85dvh;overflow-y:auto;padding-bottom:max(22px,env(safe-area-inset-bottom)); }
+    .voucher-sheet .sheet-head h2 { font-size:22px; }
+    .voucher-sheet p { font-size:12px;line-height:1.7; }
+    .voucher-choices { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0; }
+    .voucher-choices button { min-width:0;min-height:52px;padding:8px 4px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:700 12px/1.4 var(--body); }
+    .voucher-choices button[aria-pressed="true"] { background:#b8ff28;color:#102a22;border-color:#b8ff28; }
+    .voucher-quantity { display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px; }
+    .voucher-quantity input { width:105px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px;color:inherit;background:transparent;font-size:18px;text-align:center; }
+    .voucher-actions { display:flex;gap:10px;margin-top:16px; }
+    .voucher-actions button { min-height:46px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:transparent;color:inherit;font-weight:700; }
+    .voucher-actions .primary { flex:1;background:#b8ff28;color:#102a22;border-color:#b8ff28; }
+    .voucher-sheet button:disabled,.voucher-entry button:disabled { opacity:.5; }
+    .voucher-sheet button:focus-visible,.voucher-entry button:focus-visible,.voucher-quantity input:focus-visible { outline:3px solid #159b87;outline-offset:3px; }
+    #voucherFeedback { min-height:42px;color:var(--muted); }
+

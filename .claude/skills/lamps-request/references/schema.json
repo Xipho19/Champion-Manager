@@ -1,0 +1,84 @@
+{
+  "name": "lamps-request",
+  "description": "在 Lamps 小游戏中调用 window.LampsGame.request，向父页面申请发起 GET 或 POST。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "完整 http(s) URL"
+      },
+      "method": {
+        "type": "string",
+        "enum": [
+          "get",
+          "post"
+        ],
+        "description": "请求方法，只允许 get 或 post"
+      },
+      "data": {
+        "type": "object",
+        "description": "GET 时拼到 URL query；POST 时按 Content-Type 编码为 form 或 JSON body"
+      },
+      "header": {
+        "type": "object",
+        "description": "请求头。POST 必须带 Content-Type"
+      }
+    },
+    "required": [
+      "url",
+      "method"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "description": "true 表示父页面已完成本次请求并回包"
+      },
+      "message": {
+        "type": "string",
+        "description": "失败文案"
+      },
+      "data": {
+        "description": "父页面回包。code 为 0 表示业务成功；data.data 为 URL Encode 后的响应体",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "number",
+                "description": "0 成功；801 参数解析失败；-1001 超时；-1200 SSL 错误；-1009 网络不可达；-1000 域名无法解析；100 未知网络错误"
+              },
+              "msg": {
+                "type": "string"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "number"
+                  },
+                  "statusText": {
+                    "type": "string"
+                  },
+                  "data": {
+                    "type": "string",
+                    "description": "URL Encode 后的响应体，需 decodeURIComponent"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "ok"
+    ]
+  }
+}

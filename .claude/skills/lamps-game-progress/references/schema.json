@@ -1,0 +1,88 @@
+{
+  "name": "lamps-game-progress",
+  "description": "在 Lamps 小游戏中调用 window.LampsPlatform.saveGameProgress 保存进度，或 getGameProgress 读取当前用户最新一条进度。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "save",
+          "get"
+        ],
+        "description": "save 保存进度，get 读取最新一条进度"
+      },
+      "progress": {
+        "type": "object",
+        "description": "保存时传入的游戏进度对象。未带 game_payload / payload 时由平台包装为 { game_payload: progress }"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "description": "true 表示调用成功"
+      },
+      "message": {
+        "type": "string",
+        "description": "失败文案"
+      },
+      "data": {
+        "description": "保存成功为 { _id, action }；读取有进度为 { record }；失败或无进度为 null",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string",
+                "description": "进度记录 id"
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "insert",
+                  "update"
+                ],
+                "description": "首次写入为 insert，覆盖为 update"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "record": {
+                "type": "object",
+                "properties": {
+                  "_id": {
+                    "type": "string"
+                  },
+                  "gamePayload": {
+                    "type": "object",
+                    "description": "游戏自定义进度"
+                  },
+                  "userId": {
+                    "type": "string"
+                  },
+                  "updatedAt": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "ok"
+    ]
+  }
+}

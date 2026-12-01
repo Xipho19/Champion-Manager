@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<!-- split-from-original: index.original.html -->
+<html lang="zh-CN" data-theme="light">
+<head>
+
+<!-- __HOORAH_LAMPS_SDK_INJECT__ -->
+<script src="./lamps-config.js"></script>
+<script src="./lamps-bridge.js"></script>
+<script src="./lamps-platform.js"></script>
+<script src="./lamps-bridge_todo.js"></script>
+<script src="./js/lamps-sandbox-bridge.js"></script>
+<script src="./js/lamps-game-progress.js"></script>
+<script src="./js/lamps-game-leaderboard.js"></script>
+<script src="./js/lamps-game-rewarded-video.js"></script>
+<!-- __HOORAH_LAMPS_SDK_INJECT_END__ -->
+<!-- __LAMPS_SHIP_HIDE_INJECT__ -->
+<link rel="stylesheet" href="./lamps-ship-hide.css" />
+<script src="./lamps-ship-hide.js"></script>
+<!-- __LAMPS_SHIP_HIDE_INJECT_END__ -->
+
+
+
+
+
+
+
+
+<meta name="champion-manager-build" content="2026.09.22-h5-v84-coached-onboarding">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#f2efe4">
+  <meta name="color-scheme" content="light dark">
+  <title>冠军经理</title>
+  <meta name="home-ui-version" content="2026.09.05-home-pack-center-preview-v1">
+  <link rel="stylesheet" href="./css/style-01.css">
+  <link rel="stylesheet" href="./css/style-02.css">
+
+  <link rel="stylesheet" href="./css/style-03.css">
+
+  <link rel="stylesheet" href="./css/style-04.css">
+  <meta name="champion-manager-build" content="2026.09.05-champion-manager-formal-v1-stability">
+  <link rel="stylesheet" href="./css/style-05.css">
+<link rel="stylesheet" href="./css/style-06.css">
+<link rel="stylesheet" href="./css/style-07.css">
+<link rel="stylesheet" href="./css/style-08.css">
+<link rel="stylesheet" href="./css/style-09.css"><link rel="stylesheet" href="./css/style-10.css"><link rel="stylesheet" href="./css/style-11.css"><link rel="stylesheet" href="./css/style-12.css">
+<link rel="stylesheet" href="./css/style-13.css"><link rel="stylesheet" href="./css/style-14.css"><link rel="stylesheet" href="./css/style-15.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pack" viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5m8-4.5L12 12m0 9v-9M8 5.2l8 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="6" y="3" width="13" height="17" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m6 7-2 .6a1.4 1.4 0 0 0-1 1.7l2.5 9a1.4 1.4 0 0 0 1.7 1l7.8-2.1M9 7h7M9 11h7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-market" viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m6 14v-7m5 7V3M2 19h20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></symbol>
+    <symbol id="i-pitch" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3v18m3-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM3 7h3V3m15 4h-3V3M3 17h3v4m15-4h-3v4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-rank" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v4m-4 3h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10v7m0-10v.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7.5-4.5M8.2 13.2l7.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 9 4.5 3L9 15V9Zm8 1 4-2v8l-4-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5M18.5 10A7 7 0 0 0 6.6 6.2L4 9m16 6-2.6 2.8A7 7 0 0 1 5.5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 7 2.5 7 2.5 8H3.5c0-1 2.5-1 2.5-8Zm3.5 11h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-post" viewBox="0 0 24 24"><path d="M5 19h14M7 16l1-4 8-8 3 3-8 8-4 1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1m0-14.2L17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.8 15.2A8.6 8.6 0 0 1 8.8 4.3a8.8 8.8 0 1 0 11 10.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="top-brand">
+        <div class="top-hupu-mark" hidden aria-hidden="true"></div>
+        <div class="brand-kicker"><span class="live-dot"></span><span id="connectionLabel">正式版运行中</span></div>
+        <div class="brand-name">冠军经理</div>
+      </div>
+      <div class="top-actions">
+        <button class="top-icon-button" id="refreshButton" type="button" aria-label="刷新账户数据" title="刷新账户数据"><svg><use href="#i-refresh"></use></svg><span class="top-action-label">刷新</span></button>
+        <button class="top-icon-button" id="notificationButton" type="button" aria-label="消息中心" title="消息中心"><svg><use href="#i-bell"></use></svg><span class="top-action-label">消息</span><span class="notification-badge" id="notificationBadge" hidden>0</span></button>
+        <button class="top-icon-button" id="profileButton" type="button" aria-label="我的公开主页" title="我的公开主页"><svg><use href="#i-cards"></use></svg><span class="top-action-label">主页</span></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到夜间模式" title="切换日间/夜间模式">
+          <svg class="theme-icon-moon"><use href="#i-moon"></use></svg>
+          <svg class="theme-icon-sun"><use href="#i-sun"></use></svg>
+        </button>
+        <div class="wallet" id="walletButton" role="button" tabindex="0" aria-label="查看钱包">
+          <small>可用游戏币</small>
+          <strong id="walletCoins">--</strong>
+          <span id="packBalance">卡包 10</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen active" data-screen="home">
+        <div class="formal-launch-banner" id="formalLaunchBanner" role="status" aria-live="polite">
+          <div class="formal-launch-date">09.04</div>
+          <div class="formal-launch-copy"><strong id="formalLaunchTitle">冠军经理正式版</strong><span id="formalLaunchHint">六种标准包、赛季状态卡与经理竞技场已进入正式版规则。</span></div>
+          <span class="formal-launch-state" id="formalLaunchState">正式版</span>
+        </div>
+        <section class="home-pack-center" id="homePackCenter" aria-labelledby="homePackCenterTitle">
+          <div class="home-pack-heading"><h2 id="homePackCenterTitle">卡包中心</h2><span>26/27 赛季</span><button id="homePackDetails" type="button" disabled>卡包详情 <span aria-hidden="true">↗</span></button></div>
+          <div class="home-pack-selected" aria-live="polite" aria-atomic="true">
+            <div class="home-pack-identity"><span class="home-pack-kicker">本次选择</span><h3 id="homePackName">正在加载卡包</h3><p id="homePackSubtitle">每包5张 · 第5张至少R</p></div>
+            <div class="home-pack-balance"><strong id="homePackBalance">—</strong><span>可用卡包</span></div>
+          </div>
+          <div class="home-pack-options" id="homePackOptions" role="group" aria-label="选择要开启的卡包">
+            <button type="button" disabled><strong>五大联赛</strong><span>加载中</span></button><button type="button" disabled><strong>英超</strong><span>加载中</span></button><button type="button" disabled><strong>西甲</strong><span>加载中</span></button><button type="button" disabled><strong>德甲</strong><span>加载中</span></button><button type="button" disabled><strong>意甲</strong><span>加载中</span></button><button type="button" disabled><strong>法甲</strong><span>加载中</span></button>
+          </div>
+          <p class="home-pack-status" id="homePackStatus" role="status">正在读取卡包余量和当期掉落规则</p>
+<div class="voucher-entry" id="voucherEntry" hidden><div><strong>兑换券 <span id="voucherCount">0</span> 张</strong><small id="voucherRegen">每小时恢复1张，最多5张；赠送券另算</small></div><button id="voucherOpen" type="button">自选兑换</button></div>
+          <button class="primary-action" id="openPackButton" type="button" disabled>
+            <svg width="23" height="23"><use href="#i-pack"></use></svg>
+            <span class="action-title" id="openPackTitle"><span id="openPackLabel">正在加载</span><span class="action-meta" id="openPackMeta">确认卡包信息后即可开启</span></span>
+            <span class="action-count" id="openPackCost">—</span>
+          </button>
+          <div class="voucher-entry" id="coinPackEntryV83"><div><strong>用游戏币买包</strong><small id="coinPackHintV83">选择卡包后查看价格</small></div><button id="coinPackBuyV83" type="button" disabled>购买卡包</button></div>
+          <div class="dashboard-strip home-pack-pity" aria-label="当前所选卡包的独立保底进度">
+            <div class="metric"><small>SR+保底</small><strong class="acid" id="pitySR">—</strong></div>
+            <div class="metric"><small>SSR+保底</small><strong id="pitySSR">—</strong></div>
+            <div class="metric"><small>UR保底</small><strong id="pityUR">—</strong></div>
+            <div class="metric"><small>状态卡保底</small><strong class="acid" id="pityWeekly">—</strong></div>
+          </div>
+        </section>
+        <div class="home-collection-summary" aria-label="我的收藏概览"><span>我的收藏</span><span><strong id="heroOwned">—</strong> 张</span><span><strong id="heroUnique">—</strong> 种</span><span>最高 <strong id="heroBest">—</strong></span><button type="button" data-go="collection" aria-label="查看我的卡册">卡册 <span aria-hidden="true">›</span></button></div>
+
+        <div class="admin-mode-panel" id="adminModePanel" hidden>
+          <div class="admin-mode-copy"><strong id="adminModeTitle">公开模式</strong><span id="adminModeHint">管理员模式的抽卡与卡册数据单独保存。</span></div>
+          <button class="admin-mode-toggle" id="adminModeToggle" type="button">切换管理员模式</button>
+        </div>
+
+
+        <div class="formal-home-strip" id="formalHomeStrip" hidden>
+          <div class="formal-account-strip" id="formalAccountStrip"></div>
+        </div>
+
+        <button class="arena-entry-card" id="managerArenaEntry" type="button" hidden aria-label="进入经理竞技场">
+          <span class="arena-entry-mark">ARENA<br>26/27</span>
+          <span class="arena-entry-copy"><small>无限制模式已开放</small><strong>经理竞技场</strong><em id="managerArenaEntryStatus">攻防阵容 · 球探报告 · 2D 对战</em></span>
+          <span class="arena-entry-arrow">进入 ›</span>
+        </button>
+
+        <div class="ad-reward-panel" id="adRewardPanel">
+          <span class="ad-reward-icon"><svg><use href="#i-video"></use></svg></span>
+          <span class="ad-reward-copy"><strong>看广告获得1个卡包</strong><span id="adRewardHint">每天最多3次</span></span>
+          <button class="ad-reward-button" id="adRewardButton" type="button">去观看</button>
+        </div>
+
+        <div class="home-utility-row"><button class="activity-rules-button" id="activityRulesButton" type="button"><svg><use href="#i-info"></use></svg>活动规则</button><button class="pack-rules-button" id="packRulesButton" type="button"><svg><use href="#i-info"></use></svg>爆率保底</button><button class="feedback-button" id="feedbackButton" type="button" hidden>问题反馈</button></div>
+
+        <button class="latest-announcement" id="latestAnnouncementCard" type="button" hidden>
+          <span class="latest-announcement-mark"><svg><use href="#i-bell"></use></svg></span>
+          <span class="latest-announcement-copy"><small id="latestAnnouncementType">GENERAL</small><strong id="latestAnnouncementTitle">最新公告</strong><span id="latestAnnouncementSummary"></span></span>
+          <span class="latest-announcement-arrow">›</span>
+        </button>
+
+        <div class="panel">
+          <div class="panel-head"><h3>市场热门</h3><button class="text-button" data-go="market">去市场</button></div>
+          <div class="mover-list" id="moverList"><div class="empty-state">正在加载市场...</div></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="collection">
+        <div class="section-head">
+          <div><div class="eyebrow">我的收藏</div><h1>球星卡册</h1></div>
+          <p>点开球员卡，可以查看详情和行情。</p>
+        </div>
+        <div class="collection-summary">
+          <div><div class="eyebrow">收集进度</div><div class="progress-line"><span id="collectionProgress"></span></div></div>
+          <div class="collection-count"><span id="collectionUnique">0</span><small id="collectionTotal">/--</small></div>
+        </div>
+        <div class="toolbar">
+          <div class="search-box"><svg><use href="#i-search"></use></svg><input id="collectionSearch" type="search" placeholder="搜索球员或俱乐部"></div>
+          <select class="select-control" id="collectionMode"><option value="owned">已拥有</option><option value="duplicates">重复卡</option><option value="available">可交易</option><option value="protected">已锁定</option><option value="showcase">展示卡</option><option value="listed">寄售中</option><option value="all">全部图鉴</option></select>
+        </div>
+        <div class="filter-rail" id="collectionFilters"></div>
+        <div class="collection-actions"><button class="context-rule-button" type="button" data-rule-topic="collection"><svg><use href="#i-info"></use></svg>卡册规则</button><button class="collection-tool-button" id="collectionToolsButton" type="button">排序筛选</button><button class="collection-tool-button" id="bulkRecycleButton" type="button">卡片回收</button><button class="collection-select-toggle" id="collectionSelectToggle" type="button">选择卡片</button></div>
+        <div class="card-grid" id="collectionGrid"><div class="empty-state">正在读取卡册...</div></div>
+        <button class="load-more" id="collectionMoreButton" hidden>加载更多</button>
+        <div class="collection-selection-bar" id="collectionSelectionBar" hidden>
+          <div class="selection-count">已选 <span id="collectionSelectionCount">0</span>/10</div>
+          <button class="selection-action" id="collectionSelectionCancel" type="button">取消</button>
+          <button class="selection-action primary" id="collectionPosterButton" type="button" disabled>生成海报</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="market">
+        <div class="section-head">
+          <div><div class="eyebrow">买入 · 卖出</div><h1>球员市场</h1></div>
+          <button class="icon-button" id="rulesButton" aria-label="查看市场规则"><svg><use href="#i-info"></use></svg></button>
+        </div>
+        <div class="market-overview">
+          <div><small>24H成交</small><strong id="marketTurnover">--</strong></div>
+          <div><small>我的在售</small><strong id="activeOrderCount">--</strong></div>
+          <div><small>交易手续费</small><strong id="marketFeeRate">暂免</strong></div>
+        </div>
+        <div class="market-tabs">
+          <button class="market-tab active" data-market-tab="quotes">在售市场</button>
+          <button class="market-tab" data-market-tab="listings">我的在售</button>
+          <button class="market-tab" data-market-tab="requests">我的求购</button>
+          <button class="market-tab" data-market-tab="purchases">购买记录</button>
+          <button class="market-tab" data-market-tab="sales">出售记录</button>
+        </div>
+        <div id="marketQuotesPanel">
+          <div class="toolbar">
+            <div class="search-box"><svg><use href="#i-search"></use></svg><input id="marketSearch" type="search" placeholder="搜索市场"></div>
+            <select class="select-control" id="marketSort"><option value="hot">热度</option><option value="ability">能力值</option><option value="askAsc">卖价最低</option><option value="askDesc">卖价最高</option></select>
+          </div>
+          <div class="filter-rail" id="marketFilters"></div><label class="v51-cardtype-label">卡片类型<select id="marketCardTypeV51" class="select-control"><option value="ALL">全部卡片</option><option value="BASE">基础卡</option><option value="SEASON_STATE">赛季状态卡</option></select></label>
+          <div class="eyebrow" id="marketFreshness" role="status" aria-live="polite">进入市场后每60秒自动刷新</div>
+          <button class="filter-toggle" id="marketFilterToggle" type="button" aria-expanded="false">球队、位置、能力值和价格筛选</button>
+          <div class="advanced-filters" id="marketAdvancedFilters" hidden>
+            <div class="filter-field"><label for="marketLeague">联赛</label><select id="marketLeague"></select></div>
+            <div class="filter-field"><label for="marketTeam">球队</label><select id="marketTeam"><option value="ALL">全部球队</option></select></div>
+            <div class="filter-field"><label for="marketPosition">位置</label><select id="marketPosition"><option value="ALL">全部位置</option><option value="GK">门将</option><option value="DEF">后卫</option><option value="MID">中场</option><option value="FWD">前锋</option></select></div>
+            <div class="filter-field"><label for="marketMinAbility">最低能力值</label><input id="marketMinAbility" type="number" inputmode="numeric" min="1" max="99" placeholder="不限"></div>
+            <div class="filter-field"><label for="marketMaxAbility">最高能力值</label><input id="marketMaxAbility" type="number" inputmode="numeric" min="1" max="99" placeholder="不限"></div>
+            <div class="filter-field"><label for="marketMinPrice">最低寄售价</label><input id="marketMinPrice" type="number" inputmode="numeric" min="0" placeholder="不限"></div>
+            <div class="filter-field"><label for="marketMaxPrice">最高寄售价</label><input id="marketMaxPrice" type="number" inputmode="numeric" min="0" placeholder="不限"></div>
+            <button class="filter-reset" id="marketFilterReset" type="button">重置筛选</button>
+          </div>
+          <div class="panel"><div class="market-list" id="marketList"><div class="empty-state">正在加载行情...</div></div></div>
+          <button class="load-more" id="marketMoreButton" hidden>加载更多</button>
+        </div>
+        <div id="myTransactionsPanel" hidden>
+          <div class="panel"><div class="order-list" id="myTransactionsList"><div class="empty-state">暂无记录</div></div></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="lineup">
+        <div class="section-head">
+          <div><div class="eyebrow">我的十一人</div><h1>收藏阵容</h1></div>
+          <p>从已经拥有的球员里，排出你的最佳十一人。</p>
+        </div>
+        <div class="formation-bar">
+          <select class="select-control" id="formationSelect"><option value="4-3-3">4-3-3</option><option value="4-4-2">4-4-2</option><option value="4-2-3-1">4-2-3-1</option><option value="3-4-3">3-4-3</option><option value="3-5-2">3-5-2</option><option value="5-3-2">5-3-2</option><option value="4-1-2-1-2">4-1-2-1-2</option><option value="4-2-2-2">4-2-2-2</option><option value="4-3-1-2">4-3-1-2</option><option value="4-5-1">4-5-1</option><option value="3-4-2-1">3-4-2-1</option><option value="5-2-3">5-2-3</option></select>
+          <button class="save-lineup" id="saveLineupButton">保存阵容</button>
+          <button class="share-lineup" id="shareLineupButton">阵容海报</button>
+          <button class="context-rule-button" type="button" data-rule-topic="lineup"><svg><use href="#i-info"></use></svg>阵容规则</button>
+        </div>
+        <div class="lineup-save-status" id="lineupSaveStatus" role="status" aria-live="polite">阵容尚未修改</div>
+        <div class="lineup-power-live"><span><b>实时战力</b><small id="lineupPowerCount">0/11人 · 按当前所选cardId总评实时求和</small></span><strong id="lineupPowerValue">0</strong></div>
+        <div class="lineup-shell"><p id="lineupPositionNotice" class="lineup-position-notice"></p><div class="pitch" id="pitch"></div></div>
+      </section>
+
+      <section class="screen" data-screen="ranking">
+        <div class="section-head">
+          <div><div class="eyebrow">经理榜</div><h1>排行榜</h1></div>
+          <button class="context-rule-button" type="button" data-rule-topic="ranking"><svg><use href="#i-info"></use></svg>排行规则</button>
+        </div>
+        <div class="ranking-tabs"><button class="ranking-tab active" data-ranking-tab="lineup">阵容能力</button><button class="ranking-tab" data-ranking-tab="wealth">账户总价值</button></div>
+        <div class="ranking-list" id="rankingList"><div class="empty-state">正在读取排行榜...</div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-button active" data-nav="home"><svg><use href="#i-pack"></use></svg>开包</button>
+      <button class="nav-button" data-nav="collection"><svg><use href="#i-cards"></use></svg>卡册</button>
+      <button class="nav-button" data-nav="market"><svg><use href="#i-market"></use></svg>市场</button>
+      <button class="nav-button" data-nav="lineup"><svg><use href="#i-pitch"></use></svg>阵容</button>
+      <button class="nav-button" data-nav="ranking"><svg><use href="#i-rank"></use></svg>排行</button>
+    </nav>
+  </div>
+
+
+
+  <div class="opening" id="openingLayer" aria-hidden="true">
+    <div class="opening-stage" id="openingStage">
+      <div class="opening-stage-inner">
+        <div class="opening-pack-shell">
+          <div class="opening-flash"></div>
+          <div class="opening-pack"><span class="opening-pack-lid"></span><b>26/27<small>英超赛季卡</small></b></div>
+        </div>
+        <div class="opening-stage-copy"><strong id="openingStageTitle">卡包就绪</strong><span id="openingStageHint">看看这一次会遇见谁</span></div>
+      </div>
+    </div>
+    <div class="opening-top"><div><div class="eyebrow">本包球员</div><h2>逐张揭晓</h2></div><span id="openingProgress">0/5</span></div>
+    <div class="opening-grid" id="openingGrid"></div>
+    <div class="opening-tip" id="openingTip">点击卡背，揭晓你的球员。</div>
+    <button class="opening-post-action" id="openingPackPostButton" type="button" hidden></button>
+    <div class="opening-actions"><button class="secondary-action" id="revealAllButton">全部翻开</button><button class="secondary-action acid" id="finishOpeningButton" disabled>收下并退出</button></div>
+  </div>
+
+  <div class="burst" id="burstLayer" aria-hidden="true"><div class="burst-beams"></div><div class="burst-core"></div><div class="burst-ring"></div><div id="burstParticles"></div><div class="burst-title"><b id="burstRarity">SSR</b><span id="burstName">球星降临</span></div></div>
+
+  <div class="rarity-spotlight" id="raritySpotlight" aria-hidden="true">
+    <div class="spotlight-content">
+      <div class="spotlight-kicker" id="spotlightKicker">高罕卡降临</div>
+      <div class="spotlight-card-shell" id="spotlightCard"></div>
+      <div class="spotlight-meta"><strong id="spotlightName">球星</strong><span id="spotlightRarity">SSR</span></div>
+      <div class="spotlight-actions">
+        <button class="spotlight-action" id="spotlightShareButton" type="button" hidden>继续</button>
+        <button class="spotlight-action primary" id="spotlightContinueButton" type="button">继续揭晓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="cardModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2 id="cardModalTitle">球员卡详情</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div id="cardModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="marketModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2 id="marketModalTitle">市场详情</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div id="marketModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="walletModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2>钱包与收支</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div id="walletModalBody"><div class="empty-state">正在读取钱包...</div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="collectionToolsModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2>卡册排序与筛选</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div class="sheet-section"><h3>排序</h3><div class="choice-grid" id="collectionSortChoices"></div></div>
+      <div class="sheet-section"><h3>持有状态</h3><div class="choice-grid" id="collectionModeChoices"></div></div>
+      <div class="sheet-section"><h3>稀有度 · 可多选</h3><div class="choice-grid" id="collectionRarityChoices"></div></div>
+      <div class="sheet-section"><h3>位置</h3><div class="choice-grid" id="collectionPositionChoices"></div></div>
+      <div class="sheet-section"><h3>俱乐部</h3><div class="field"><label>输入或选择俱乐部</label><input id="collectionTeamSearch" list="collectionTeamOptions" placeholder="全部俱乐部"><datalist id="collectionTeamOptions"></datalist></div></div>
+      <div class="sheet-section"><h3>能力值</h3><div class="form-grid"><div class="field"><label>最低</label><input id="collectionMinAbility" type="number" inputmode="numeric" min="1" max="99" placeholder="不限"></div><div class="field"><label>最高</label><input id="collectionMaxAbility" type="number" inputmode="numeric" min="1" max="99" placeholder="不限"></div></div></div>
+      <div class="sheet-actions"><button id="collectionToolsReset" type="button">重置</button><button class="primary" id="collectionToolsApply" type="button">应用筛选</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="recycleModal" aria-hidden="true">
+    <div class="sheet recycle-sheet">
+      <div class="sheet-head"><h2>卡片回收</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div id="recycleModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="profileModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2 id="profileModalTitle">经理主页</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div id="profileModalBody"><div class="empty-state">正在读取主页...</div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="showcaseModal" aria-hidden="true">
+    <div class="sheet picker-sheet">
+      <div class="sheet-head"><h2>选择展示卡</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div class="picker-scroll"><div class="request-note">最多展示5张。展示卡仍会限制交易，但不阻止回收；若回收到0张，会自动移出展示位。</div><div class="search-box"><svg><use href="#i-search"></use></svg><input id="showcaseSearch" type="search" placeholder="搜索已拥有的球员卡"></div><div class="picker-grid" id="showcaseGrid"></div><button class="load-more" id="showcaseMoreButton" type="button" hidden>加载更多</button></div>
+      <div class="picker-confirm-bar"><button id="showcaseCancelButton" type="button">取消</button><button class="confirm-pick" id="showcaseSaveButton" type="button">保存展示卡</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="pickerModal" aria-hidden="true">
+    <div class="sheet picker-sheet">
+      <div class="sheet-head"><h2 id="pickerModalTitle">选择球员</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div class="picker-scroll"><div class="picker-grid" id="pickerGrid"></div><button class="load-more" id="pickerMoreButton" type="button" hidden>加载更多</button></div>
+      <div class="picker-confirm-bar"><button id="cancelPickButton" type="button">取消</button><button class="confirm-pick" id="confirmPickButton" type="button" disabled>确定放入阵容</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="rulesModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2>市场交易规则</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div class="rules-copy" id="rulesCopy"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="packRulesModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2>卡包爆率与保底</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div class="rules-copy" id="packRulesCopy"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="guideRulesModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2 id="guideRulesTitle">活动规则</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div class="rules-copy" id="guideRulesCopy"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="notificationModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2>消息中心</h2><div><button class="mark-read-button" id="markAllReadButton" type="button">全部已读</button><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div></div>
+      <div class="message-tabs"><button class="message-tab active" type="button" data-message-tab="announcements">公告 <span id="announcementUnreadLabel"></span></button><button class="message-tab" type="button" data-message-tab="trades">交易通知 <span id="tradeUnreadLabel"></span></button></div>
+      <div class="notification-list" id="announcementList"><div class="empty-state">正在读取公告...</div></div>
+      <div class="notification-list" id="notificationList" hidden><div class="empty-state">正在读取交易通知...</div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="announcementDetailModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-head"><h2 id="announcementDetailTitle">公告</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div id="announcementDetailBody"><div class="empty-state">正在读取公告...</div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="posterModal" aria-hidden="true">
+    <div class="sheet poster-sheet">
+      <div class="sheet-head"><h2 id="posterModalTitle">海报</h2><button class="icon-button close-modal" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div class="poster-preview"><img id="posterPreviewImage" alt="海报"></div>
+      <p class="poster-hint" hidden></p>
+    </div>
+  </div>
+
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="sheet confirm-sheet">
+      <div class="sheet-head"><h2 id="confirmModalTitle">确认操作</h2><button class="icon-button" id="confirmModalClose" type="button" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <div class="confirm-copy" id="confirmModalCopy"></div>
+      <div class="confirm-actions"><button id="confirmModalCancel" type="button">再想想</button><button class="primary" id="confirmModalAccept" type="button">确认</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="voucherModal" aria-hidden="true">
+    <div class="sheet voucher-sheet" role="dialog" aria-modal="true" aria-labelledby="voucherTitle" aria-describedby="voucherModalBalance">
+      <div class="sheet-head"><h2 id="voucherTitle">卡包兑换券</h2><button class="icon-button" id="voucherClose" type="button" aria-label="关闭兑换">×</button></div>
+      <p id="voucherModalBalance">正在读取兑换券余额</p>
+      <div class="voucher-choices" id="voucherChoices" role="group" aria-label="选择兑换的标准包"></div>
+      <label class="voucher-quantity" for="voucherQuantity">兑换数量<input id="voucherQuantity" type="number" inputmode="numeric" min="1" max="100" step="1" value="1"></label>
+      <p id="voucherFeedback" role="status" aria-live="polite"></p>
+      <div class="voucher-actions"><button id="voucherBack" type="button">返回开包</button><button id="voucherBuyCoinsV83" type="button">用游戏币买包</button><button class="primary" id="voucherConfirm" type="button">确认兑换1包</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="packAcquireModal" aria-hidden="true">
+    <div class="sheet pack-acquire-sheet">
+      <div class="sheet-head"><h2>获得卡包</h2><button class="icon-button close-modal" type="button" aria-label="关闭"><svg><use href="#i-close"></use></svg></button></div>
+      <p class="pack-acquire-intro">卡包已用完。可以用游戏币直接购买并继续开包，也可以领取今天的广告奖励。</p>
+      <div class="pack-acquire-options">
+        <button class="pack-acquire-option primary" id="acquireBuyButton" type="button">
+          <span class="pack-acquire-icon"><svg><use href="#i-pack"></use></svg></span>
+          <span class="pack-acquire-copy"><strong>购买并开启1个卡包</strong><span id="acquireBuyHint">确认卡包与价格后购买</span></span>
+          <span class="pack-acquire-tail" id="acquireBuyPriceV83">—</span>
+        </button>
+        <button class="pack-acquire-option" id="acquireAdButton" type="button">
+          <span class="pack-acquire-icon"><svg><use href="#i-video"></use></svg></span>
+          <span class="pack-acquire-copy"><strong>看广告获得1个卡包</strong><span id="acquireAdHint">每天最多3次</span></span>
+          <span class="pack-acquire-tail">+1包</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal beta-notice-modal" id="betaNoticeModal" aria-hidden="true">
+    <div class="sheet beta-notice-sheet" role="dialog" aria-modal="true" aria-labelledby="betaNoticeTitle" aria-describedby="betaNoticeLead">
+      <header class="beta-notice-mast">
+        <div class="beta-notice-kicker">冠军经理 · 26/27赛季</div>
+        <h2 id="betaNoticeTitle">删档测试已结束</h2>
+        <p>请完整阅读至页面底部后确认</p>
+      </header>
+      <div class="beta-notice-scroll" id="betaNoticeScroll" tabindex="0">
+        <p class="beta-notice-lead" id="betaNoticeLead">删档测试已经结束。正式版补偿资格与领取结果以服务器封存记录为准。</p>
+        <section class="beta-notice-section"><div class="beta-notice-number">01</div><div class="beta-notice-copy"><h3>哪些数据会被清除</h3><p>测试期卡包、游戏币、球员卡、交易、阵容与榜单数据将按正式删档流程清理；合资格凭证与账号映射独立保留。</p></div></section>
+        <section class="beta-notice-section"><div class="beta-notice-number">02</div><div class="beta-notice-copy"><h3>如何取得测试玩家资格</h3><p>同一账号需要同时完成以下四项：</p><ul><li>登录并进入《冠军经理》；</li><li>成功开启至少10个卡包；</li><li>保存至少1套完整、有效的收藏阵容；</li><li>完成至少1笔有效球员卡交易，买家和卖家均计入。</li></ul><p>自买自卖、已撤销交易、测试成交及异常或刷量交易不计入。资格达成后会保留，严重违规被取消的除外。</p></div></section>
+        <section class="beta-notice-section"><div class="beta-notice-number">03</div><div class="beta-notice-copy"><h3>正式版专属补偿</h3><p>合资格且未违规的玩家可一次性领取10个可在六种标准包间分配的卡包、10,000游戏币、专属玩家徽章和1张90总评范围内的不可交易自选UR。</p></div></section>
+        <section class="beta-notice-section"><div class="beta-notice-number">04</div><div class="beta-notice-copy"><h3>公平参与与测试安排</h3><p>禁止关联账号对敲、自买自卖、循环交易、脚本操作、利用漏洞刷取资产，以及在活动外进行现金交易。异常资产和交易可能被清除，严重违规账号可能被限制参与并取消补偿资格。正式开放时间以服务器状态和开服公告为准。</p></div></section>
+        <div class="beta-notice-end" id="betaNoticeEnd">已阅读至末尾</div>
+      </div>
+      <footer class="beta-notice-consent">
+        <div class="beta-notice-status" id="betaNoticeStatus">请先阅读完整须知</div>
+        <button class="beta-notice-accept" id="betaNoticeAccept" type="button" disabled>我确认已知悉并同意</button>
+      </footer>
+    </div>
+  </div>
+
+  <section class="maintenance-layer" id="formalMaintenanceLayer" hidden aria-hidden="true">
+    <div class="maintenance-card">
+      <small>CHAMPION MANAGER · SERVICE NOTICE</small>
+      <h1>服务器维护中</h1>
+      <p id="formalMaintenanceMessage">我们正在完成正式版上线前的最后准备，请稍后再来。维护不会自动结束，以官方开服公告为准。</p>
+      <button id="formalMaintenanceRetry" type="button">重新检查</button>
+    </div>
+  </section>
+
+  <div class="modal" id="formalStoreModal" aria-hidden="true">
+    <div class="sheet formal-store-sheet" role="dialog" aria-modal="true" aria-labelledby="formalStoreTitle">
+      <div class="modal-head"><h2 id="formalStoreTitle">卡包商店</h2><button class="close-modal" type="button">关闭</button></div>
+      <div class="modal-body">
+        <p class="formal-store-intro">选择要开的卡包。已有卡包、活动奖励和补偿包会优先使用；没有可用卡包时才扣游戏币。</p>
+        <section class="formal-pack-panel" id="formalPackPanel" hidden aria-label="选择标准卡包">
+          <div class="formal-pack-head"><strong>六种标准包</strong><span>各自独立计算保底</span></div>
+          <div class="formal-pack-options" id="formalPackOptions"></div>
+        </section>
+        <div class="formal-store-selection" id="formalStoreSelection"></div>
+        <button class="submit-order acid formal-store-open" id="formalStoreOpenButton" type="button">购买并开启</button>
+        <button class="context-rule-button formal-store-rules" type="button" data-open-pack-rules>查看卡包与状态卡规则</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="formalCompensationModal" aria-hidden="true">
+    <div class="sheet formal-compensation-sheet" role="dialog" aria-modal="true" aria-labelledby="formalCompensationTitle">
+      <div class="modal-head"><h2 id="formalCompensationTitle">删档测试资格补偿</h2><button class="close-modal" type="button">关闭</button></div>
+      <div class="modal-body">
+        <div id="formalCompensationForm">
+          <p class="compensation-summary">本次一次性到账：10个标准包、10,000游戏币、初心者徽章，以及1张自选90总评UR。自选UR永久不可交易。</p>
+          <h3 class="compensation-section-title">分配10个卡包 <span>六种标准包合计必须为10</span></h3>
+          <div class="compensation-allocation" id="formalCompensationAllocation"></div>
+          <div class="compensation-total" id="formalCompensationTotal">已分配 10 / 10 包</div>
+          <h3 class="compensation-section-title">选择1张不可交易90总评UR <span id="formalCompensationUrCount"></span></h3>
+          <p class="compensation-ur-note">候选卡可上下滑动查看；绿色描边表示当前选择。</p>
+          <div class="compensation-ur-options" id="formalCompensationUrOptions"></div>
+          <button class="submit-order" id="formalCompensationClaim" type="button">确认领取全部补偿</button>
+        </div>
+        <section class="compensation-receipt" id="formalCompensationReceipt" hidden aria-live="polite">
+          <p class="compensation-receipt-lead" id="formalCompensationReceiptLead">补偿资产已经写入当前账号。</p>
+          <div class="compensation-receipt-grid" id="formalCompensationReceiptGrid"></div>
+          <div class="compensation-receipt-badge" id="formalCompensationReceiptBadge"></div>
+          <div class="compensation-receipt-actions">
+            <button type="button" data-close-compensation-receipt>返回首页</button>
+            <button class="primary" type="button" data-open-compensation-packs>查看并开启卡包</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<script src="./js/script-01.js"></script>
+
+<script src="./js/image-guard.js"></script></body>
+</html>

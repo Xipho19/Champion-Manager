@@ -1,0 +1,49 @@
+{
+  "name": "lamps-game-rewarded-video",
+  "description": "在 Lamps 小游戏中调用 window.LampsGame.showRewardedVideo，向父页面申请播放激励视频。发奖只认返回 ok 为 true。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "string",
+        "description": "告诉父页面的场景名。缺省 None。例如 revive、unlock"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "description": "true 表示父页面确认可发奖"
+      },
+      "code": {
+        "type": "string",
+        "description": "失败原因。如 GAME_ID_REQUIRED、UNAVAILABLE、APP_REQUIRED、NOT_REWARDED、REWARD_FLOW_FAILED 或 2001-2009"
+      },
+      "message": {
+        "type": "string",
+        "description": "可直接展示给用户的失败文案"
+      },
+      "data": {
+        "description": "成功时为 { ok: true }；失败为 null",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "ok"
+    ]
+  }
+}

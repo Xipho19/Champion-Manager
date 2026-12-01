@@ -1,0 +1,156 @@
+{
+  "name": "lamps-game-leaderboard",
+  "description": "在 Lamps 小游戏中调用 window.LampsPlatform.submitLeaderboardScore 提交榜单得分，getLeaderboard 读取前 50 名，getMyLeaderboardRecord 读取当前玩家最佳排名，或 getLeaderboardInfo 读取榜单总人数。方法均可选传入 gameRankType 区分多榜单；提交时可另传 dataLoad 自定义对象。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "submit",
+          "get",
+          "getMine",
+          "getInfo"
+        ],
+        "description": "submit 提交整数得分，get 读取前 50 名榜单，getMine 读取当前玩家最佳排名，getInfo 读取榜单总人数"
+      },
+      "score": {
+        "type": "integer",
+        "description": "提交时传入的整数得分，不能有小数"
+      },
+      "gameRankType": {
+        "type": "string",
+        "description": "可选。游戏榜单类型。不传或空串走默认榜，与旧调用一致；传入后只读写该类型的榜。提交和查询同一张榜时必须用同一个值"
+      },
+      "dataLoad": {
+        "type": "object",
+        "description": "可选。提交时保存的自定义数据，必须是普通对象。拉榜时从 list[i].dataLoad 或 record.dataLoad 读回"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "description": "true 表示调用成功"
+      },
+      "message": {
+        "type": "string",
+        "description": "失败文案"
+      },
+      "data": {
+        "description": "提交成功为 { score, action }；读取榜单为 { list }；读取当前玩家为 { record }；读取榜单信息为 { totalCount }；失败或未能写入为 null",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "score": {
+                "type": "integer",
+                "description": "写入或保留的整数得分"
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "insert",
+                  "update"
+                ],
+                "description": "首次写入为 insert，覆盖更高分为 update"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "list": {
+                "type": "array",
+                "description": "前 50 名，按得分从高到低",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "rank": {
+                      "type": "integer",
+                      "description": "排名，从 1 开始"
+                    },
+                    "nickname": {
+                      "type": "string",
+                      "description": "用户昵称"
+                    },
+                    "score": {
+                      "type": "integer",
+                      "description": "得分"
+                    },
+                    "isCurrentUser": {
+                      "type": "boolean",
+                      "description": "是否为当前玩家"
+                    },
+                    "dataLoad": {
+                      "type": "object",
+                      "description": "提交时保存的自定义数据；没有时不存在"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "record": {
+                "description": "当前玩家最佳排名；无记录时为 null",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rank": {
+                        "type": "integer",
+                        "description": "排名，从 1 开始"
+                      },
+                      "nickname": {
+                        "type": "string",
+                        "description": "用户昵称"
+                      },
+                      "score": {
+                        "type": "integer",
+                        "description": "得分"
+                      },
+                      "isCurrentUser": {
+                        "type": "boolean",
+                        "description": "是否为当前玩家"
+                      },
+                      "dataLoad": {
+                        "type": "object",
+                        "description": "提交时保存的自定义数据；没有时不存在"
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "totalCount": {
+                "type": "integer",
+                "description": "该榜上的总人数"
+              }
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "ok"
+    ]
+  }
+}

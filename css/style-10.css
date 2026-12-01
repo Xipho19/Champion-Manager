@@ -1,0 +1,43 @@
+
+/* Rarity is revealed on the card back, followed by the actual player art. */
+.opening-grid .player-card.concealed .weekly-recognition { visibility: hidden; }
+.opening-grid .player-card.rarity-peek { transform: translateY(-4px) scale(1.035); filter: none; }
+.opening-grid .rarity-peek .card-back {
+  border-color: var(--rarity-color); background: #0d1919;
+  box-shadow: inset 0 0 30px var(--rarity-soft), 0 0 16px var(--rarity-soft);
+}
+.opening-grid .rarity-peek .card-back::before {
+  inset: 7px; border-color: var(--rarity-color); opacity: .4;
+}
+.opening-rarity-ticket {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; gap: 12px; overflow: hidden;
+  color: var(--rarity-color); isolation: isolate;
+}
+.opening-rarity-ticket small { font: 600 9px/1 var(--body); letter-spacing: .18em; opacity: .8; }
+.opening-rarity-ticket b {
+  font: 900 clamp(34px,10vw,64px)/1 var(--display); letter-spacing: .035em;
+  animation: opening-rarity-rise .28s ease-out both;
+}
+.opening-rarity-ticket > span { color: #d8e3df; font: 500 8px/1 var(--body); letter-spacing: .2em; opacity: .75; }
+.opening-rarity-ticket::after {
+  content: ""; position: absolute; z-index: -1; inset: -25% -70%; pointer-events: none;
+  background: linear-gradient(110deg,transparent 38%,var(--rarity-soft) 48%,rgba(255,255,255,.18) 50%,var(--rarity-soft) 52%,transparent 62%);
+  animation: opening-rarity-sweep .72s cubic-bezier(.2,.7,.3,1) both;
+}
+.opening-grid .player-card.opening-foil-reveal { filter: none; transform: translateY(-3px) scale(1.025); }
+.opening-grid .opening-foil-reveal .card-front { animation: opening-foil-frame .68s ease-out both; }
+.opening-grid .player-card.opening-foil-reveal::after {
+  content: ""; position: absolute; z-index: 12; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(116deg,transparent 28%,rgba(255,255,255,.06) 39%,rgba(232,248,255,.35) 47%,transparent 59%);
+  background-size: 260% 100%; animation: opening-foil-sweep .65s ease-out both;
+}
+@keyframes opening-rarity-rise { from { opacity: 0; transform: translateY(7px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes opening-rarity-sweep { from { transform: translateX(-46%); opacity: 0; } 22% { opacity: 1; } to { transform: translateX(46%); opacity: 0; } }
+@keyframes opening-foil-sweep { from { background-position: 100% 0; opacity: 0; } 25% { opacity: 1; } to { background-position: 0 0; opacity: 0; } }
+@keyframes opening-foil-frame { from { box-shadow: inset 0 0 0 1px var(--rarity-color), 0 0 12px var(--rarity-soft); } to { box-shadow: inset 0 0 0 1px transparent, 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .opening-rarity-ticket b,.opening-rarity-ticket::after,.opening-grid .opening-foil-reveal::after,.opening-grid .opening-foil-reveal .card-front { animation: none !important; }
+  .opening-grid .player-card.rarity-peek,.opening-grid .player-card.opening-foil-reveal { transform: none; }
+}
+

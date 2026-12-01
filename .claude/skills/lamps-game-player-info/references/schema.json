@@ -1,0 +1,37 @@
+{
+  "name": "lamps-game-player-info",
+  "description": "在 Lamps 小游戏中调用 window.LampsGame.getPlayerInfo 向父页面读取当前玩家昵称和头像。无参数。成功时 data 为 { nickname, avatar }，字段可能是空字符串。接入前必须先请用户确认获取不到时如何处理。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "description": "true 表示调用成功。成功时 nickname / avatar 仍可能是空字符串"
+      },
+      "message": {
+        "type": "string",
+        "description": "失败文案"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "玩家昵称。没有时为空字符串，不要自行补默认名"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "玩家头像 URL。没有时为空字符串，不要自行补默认图"
+          }
+        },
+        "required": ["nickname", "avatar"]
+      }
+    },
+    "required": ["ok", "data"]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "lamps-game-status-bar",
+  "description": "在 Lamps 小游戏子页面中调用 window.LampsGame.getStatusBarInfo 向父页面取状态栏信息，失败时用子页面自己的 env()。当前只返回高度。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "apply",
+          "get"
+        ],
+        "description": "apply 写入 --sat 预留高度，get 只取具体像素"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "description": "始终 true。有父页面高度或 env() 兜底都会给出具体数字"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "height": {
+            "type": "number",
+            "description": "CSS 像素，可直接用于 padding-top。两边都读不到时为 0"
+          }
+        },
+        "required": [
+          "height"
+        ]
+      }
+    },
+    "required": [
+      "ok",
+      "data"
+    ]
+  }
+}
